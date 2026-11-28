@@ -37,7 +37,15 @@ class DatabaseSeeder extends Seeder
             'role' => 'member',
         ]);
 
-        $members = User::factory()->count(3)->create();
+        $members = collect([
+            ['name' => 'Sari Wulandari', 'email' => 'sari@resensia.test'],
+            ['name' => 'Bagas Pratama', 'email' => 'bagas@resensia.test'],
+            ['name' => 'Nadia Kusuma', 'email' => 'nadia@resensia.test'],
+        ])->map(fn (array $member) => User::create([
+            ...$member,
+            'email_verified_at' => now(),
+            'password' => 'password',
+        ]));
 
         $books = [
             [
