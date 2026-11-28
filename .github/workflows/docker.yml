@@ -1,0 +1,115 @@
+name: docker
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  image:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_DB: resensia
+          POSTGRES_USER: resensia
+          POSTGRES_PASSWORD: secret
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U resensia -d resensia"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 10
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build production image
+        run: docker build --tag resensia:test .
+
+      - name: Boot image against PostgreSQL
+        run: |
+          app_key="base64:$(openssl rand -base64 32)"
+
+          docker run --detach --name resensia \
+            --publish 10000:10000 \
+            --add-host=host.docker.internal:host-gateway \
+            --env APP_ENV=production \
+            --env APP_DEBUG=false \
+            --env APP_KEY="$app_key" \
+            --env APP_URL=http://127.0.0.1:10000 \
+            --env APP_LOCALE=id \
+            --env APP_FALLBACK_LOCALE=en \
+            --env APP_FAKER_LOCALE=id_ID \
+            --env LOG_CHANNEL=stderr \
+            --env DB_CONNECTION=pgsql \
+            --env "DATABASE_URL=postgresql://resensia:secret@host.docker.internal:5432/resensia?sslmode=disable" \
+            --env SESSION_DRIVER=database \
+            --env CACHE_STORE=database \
+            --env QUEUE_CONNECTION=database \
+            resensia:test
+
+          for attempt in $(seq 1 90); do
+            if curl -fsS http://127.0.0.1:10000/up >/dev/null 2>&1; then
+              echo "Container healthy after $attempt attempts."
+              exit 0
+            fi
+
+            if ! docker inspect -f '{{.State.Running}}' resensia | grep -q true; then
+              echo "Container stopped before becoming healthy."
+              break
+            fi
+
+            sleep 2
+          done
+
+          echo "Container did not become healthy."
+          exit 1
+
+      - name: Smoke test
+        run: |
+          set -euo pipefail
+
+          base=http://127.0.0.1:10000
+          headers=$(mktemp)
+          body=$(mktemp)
+          trap 'rm -f "$headers" "$body"' EXIT
+
+          check() {
+            local path="$1"
+            local expected="$2"
+            local status
+            status=$(curl -fsS -o /dev/null -w '%{http_code}' "$base$path")
+            test "$status" = "$expected"
+            echo "$path -> $status"
+          }
+
+          check "/" "200"
+          check "/login" "200"
+          check "/books/laskar-pelangi" "200"
+          check "/books/laskar-pelangi/cover" "200"
+
+          curl -fsS -D "$headers" -o "$body" "$base/books/laskar-pelangi/cover"
+          grep -qi '^content-type: image/jpeg' "$headers"
+          test "$(stat -c%s "$body")" -gt 10000
+
+          docker exec resensia php artisan tinker \
+            --execute='echo App\Models\Book::count()." books, ".App\Models\Review::count()." reviews\n";' \
+            | tee /tmp/counts.txt
+          grep -q '10 books, 9 reviews' /tmp/counts.txt
+
+          echo "Smoke test passed."
+
+      - name: Container logs
+        if: always()
+        run: docker logs resensia 2>&1 | tail -120
+
+      - name: Stop container
+        if: always()
+        run: docker rm -f resensia || true
