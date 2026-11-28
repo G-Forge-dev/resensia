@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" role="img" aria-label="Sampul buku belum tersedia">
+    <rect width="600" height="900" fill="#efe7d8"/>
+    <rect x="28" y="28" width="544" height="844" fill="none" stroke="#d8cdb8" stroke-width="2"/>
+    <rect x="40" y="40" width="520" height="820" fill="none" stroke="#d8cdb8" stroke-width="1"/>
+    <g transform="translate(300 410)" stroke="#a99c86" stroke-width="6" stroke-linejoin="round" fill="none">
+        <path d="M0 -40 C-38 -62 -86 -70 -140 -66 V114 C-86 110 -38 118 0 140 C38 118 86 110 140 114 V-66 C86 -70 38 -62 0 -40 Z"/>
+        <path d="M0 -40 V140"/>
+    </g>
+    <text x="300" y="640" text-anchor="middle" font-family="Georgia, serif" font-size="30" fill="#a99c86">Sampul belum tersedia</text>
+    <text x="300" y="800" text-anchor="middle" font-family="Georgia, serif" font-size="20" letter-spacing="4" fill="#b9ad98">RESENSIA</text>
+</svg>

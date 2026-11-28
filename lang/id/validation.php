@@ -1,0 +1,50 @@
+<?php
+
+return [
+    'accepted' => ':attribute harus disetujui.',
+    'between' => [
+        'numeric' => ':attribute harus berada di antara :min dan :max.',
+        'string' => ':attribute harus terdiri dari :min sampai :max karakter.',
+    ],
+    'boolean' => ':attribute harus berupa benar atau salah.',
+    'confirmed' => 'Konfirmasi :attribute tidak cocok.',
+    'current_password' => 'Kata sandi salah.',
+    'email' => ':attribute harus berupa alamat email yang valid.',
+    'image' => ':attribute harus berupa gambar.',
+    'in' => ':attribute yang dipilih tidak valid.',
+    'integer' => ':attribute harus berupa bilangan bulat.',
+    'max' => [
+        'file' => ':attribute maksimal :max kilobyte.',
+        'numeric' => ':attribute maksimal :max.',
+        'string' => ':attribute maksimal :max karakter.',
+    ],
+    'mimes' => ':attribute harus berupa file dengan tipe: :values.',
+    'min' => [
+        'numeric' => ':attribute minimal :min.',
+        'string' => ':attribute minimal :min karakter.',
+    ],
+    'numeric' => ':attribute harus berupa angka.',
+    'password' => [
+        'letters' => ':attribute harus mengandung setidaknya satu huruf.',
+        'mixed' => ':attribute harus mengandung setidaknya satu huruf besar dan satu huruf kecil.',
+        'numbers' => ':attribute harus mengandung setidaknya satu angka.',
+        'symbols' => ':attribute harus mengandung setidaknya satu simbol.',
+        'uncompromised' => ':attribute pernah muncul dalam kebocoran data. Pilih :attribute lain.',
+    ],
+    'required' => ':attribute wajib diisi.',
+    'string' => ':attribute harus berupa teks.',
+    'unique' => ':attribute sudah digunakan.',
+    'uploaded' => ':attribute gagal diunggah.',
+    'attributes' => [
+        'author' => 'penulis',
+        'body' => 'ulasan',
+        'cover' => 'sampul',
+        'email' => 'email',
+        'name' => 'nama',
+        'password' => 'kata sandi',
+        'published_year' => 'tahun terbit',
+        'rating' => 'rating',
+        'synopsis' => 'sinopsis',
+        'title' => 'judul',
+    ],
+];

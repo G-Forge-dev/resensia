@@ -1,0 +1,269 @@
+@import 'tailwindcss';
+@import '../../vendor/livewire/flux/dist/flux.css';
+
+@source '../views';
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../vendor/livewire/flux-pro/stubs/**/*.blade.php';
+@source '../../vendor/livewire/flux/stubs/**/*.blade.php';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+    --font-sans: 'Archivo', ui-sans-serif, system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+    --color-paper: #e7e3d8;
+    --color-surface: #f3efe4;
+    --color-ink: #1c1d19;
+    --color-muted: #4f5a54;
+    --color-steel: #6d7a76;
+    --color-line: #bdb7a8;
+    --color-line-soft: #d3cdc0;
+    --color-shell: #243f38;
+    --color-shell-deep: #1a302a;
+    --color-bone: #f3efe4;
+    --color-ochre: #b58a3c;
+    --color-ochre-light: #c79a4a;
+    --color-ochre-deep: #7a5720;
+    --color-stamp: #a33226;
+    --color-stamp-deep: #7d241b;
+
+    --color-accent: #b58a3c;
+    --color-accent-content: #7a5720;
+    --color-accent-foreground: #1c1d19;
+
+    --color-zinc-50: #fafafa;
+    --color-zinc-100: #f5f5f5;
+    --color-zinc-200: #e5e5e5;
+    --color-zinc-300: #d4d4d4;
+    --color-zinc-400: #a3a3a3;
+    --color-zinc-500: #737373;
+    --color-zinc-600: #525252;
+    --color-zinc-700: #404040;
+    --color-zinc-800: #262626;
+    --color-zinc-900: #171717;
+    --color-zinc-950: #0a0a0a;
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+        scrollbar-color: var(--color-steel) var(--color-paper);
+    }
+
+    body {
+        @apply bg-paper text-ink antialiased;
+        font-variant-numeric: tabular-nums;
+    }
+
+    ::selection {
+        background-color: var(--color-ochre);
+        color: var(--color-ink);
+    }
+
+    input,
+    textarea,
+    select {
+        caret-color: var(--color-stamp);
+    }
+
+    input[type='search']::-webkit-search-cancel-button {
+        display: none;
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--color-ochre);
+        outline-offset: 2px;
+    }
+
+    *,
+    ::after,
+    ::before,
+    ::backdrop,
+    ::file-selector-button {
+        border-color: var(--color-line);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+@layer components {
+    .mono-label {
+        @apply font-mono text-[10px] font-medium uppercase leading-none tracking-[0.16em] text-muted;
+    }
+
+    .catalogue-field {
+        @apply h-11 w-full rounded-[2px] border border-line bg-surface px-3 text-sm text-ink shadow-none placeholder:text-muted focus:border-ochre focus:outline-none focus:ring-2 focus:ring-ochre/25;
+    }
+
+    .catalogue-textarea {
+        @apply w-full rounded-[2px] border border-line bg-surface px-3 py-2.5 text-sm text-ink shadow-none placeholder:text-muted focus:border-ochre focus:outline-none focus:ring-2 focus:ring-ochre/25;
+    }
+
+    .catalogue-stamp {
+        @apply inline-flex flex-col items-start border-2 border-stamp px-2 py-1 font-mono text-[10px] font-semibold leading-none tracking-[0.02em] text-stamp;
+    }
+
+    .catalogue-button-accent {
+        @apply inline-flex h-10 items-center justify-center gap-2 rounded-[2px] border border-ochre bg-ochre px-4 font-mono text-[10px] font-semibold uppercase leading-none tracking-[0.12em] text-ink transition-colors hover:border-ochre-light hover:bg-ochre-light focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ochre-deep disabled:pointer-events-none disabled:opacity-50;
+    }
+
+    .catalogue-button-ghost {
+        @apply inline-flex h-10 items-center justify-center gap-2 rounded-[2px] border border-line bg-transparent px-4 font-mono text-[10px] font-semibold uppercase leading-none tracking-[0.12em] text-ink transition-colors hover:border-ink hover:bg-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ochre-deep disabled:pointer-events-none disabled:opacity-50;
+    }
+
+    .catalogue-button-danger {
+        @apply inline-flex h-10 items-center justify-center gap-2 rounded-[2px] border border-stamp bg-stamp px-4 font-mono text-[10px] font-semibold uppercase leading-none tracking-[0.12em] text-bone transition-colors hover:border-stamp-deep hover:bg-stamp-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stamp disabled:pointer-events-none disabled:opacity-50;
+    }
+
+    .catalogue-link {
+        @apply font-mono text-[10px] font-medium uppercase tracking-[0.1em] text-ink underline decoration-line underline-offset-4 transition-colors hover:decoration-ink;
+    }
+
+    .catalogue-card {
+        @apply border border-line bg-surface;
+    }
+
+    .catalogue-form [data-flux-label] {
+        @apply font-mono text-[10px] uppercase tracking-[0.14em] text-muted;
+    }
+
+    .catalogue-form [data-flux-control] {
+        background: var(--color-surface) !important;
+        border-color: var(--color-line) !important;
+        border-radius: 2px !important;
+        box-shadow: none !important;
+        color: var(--color-ink) !important;
+    }
+
+    .catalogue-form [data-flux-control]:focus {
+        border-color: var(--color-ochre) !important;
+        outline: none !important;
+        box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-ochre) 28%, transparent) !important;
+    }
+
+    .catalogue-form [data-flux-control]::placeholder {
+        color: var(--color-muted) !important;
+        opacity: 1;
+    }
+
+    .catalogue-form [data-flux-description] {
+        @apply font-mono text-[10px] leading-relaxed text-muted;
+    }
+
+    .catalogue-form [data-flux-error] {
+        @apply font-mono text-[10px] text-stamp;
+    }
+
+    .catalogue-form [data-flux-heading] {
+        font-family: var(--font-sans) !important;
+        font-weight: 800 !important;
+        letter-spacing: -0.035em !important;
+    }
+
+    .catalogue-form [data-flux-subheading] {
+        color: var(--color-muted) !important;
+    }
+
+    .catalogue-form [data-flux-button] {
+        border-radius: 2px !important;
+        font-family: var(--font-mono);
+        font-size: 10px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+    }
+
+    .catalogue-form [data-flux-navlist-item] {
+        border: 1px solid transparent;
+        border-radius: 2px;
+        font-family: var(--font-mono);
+        font-size: 10px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+    }
+
+    .catalogue-form [data-flux-navlist-item][data-current] {
+        border-color: var(--color-shell);
+        background: var(--color-paper);
+        color: var(--color-shell);
+    }
+
+    .catalogue-form [data-flux-separator] {
+        background: var(--color-line) !important;
+    }
+
+    .catalogue-modal {
+        background: var(--color-surface) !important;
+        border: 1px solid var(--color-line) !important;
+        border-radius: 2px !important;
+        box-shadow: 0 28px 70px -35px rgba(28, 29, 25, 0.65) !important;
+    }
+
+    .catalogue-modal::backdrop {
+        background: rgba(26, 48, 42, 0.58);
+        backdrop-filter: blur(2px);
+    }
+
+    .catalogue-modal [data-flux-heading] {
+        @apply font-sans font-extrabold tracking-[-0.035em];
+    }
+
+    .catalogue-modal [data-flux-subheading] {
+        @apply text-muted;
+    }
+}
+
+@keyframes stamp-in {
+    0% {
+        opacity: 0;
+        transform: rotate(-2deg) scale(1.22);
+    }
+
+    55% {
+        opacity: 1;
+        transform: rotate(-2deg) scale(0.96);
+    }
+
+    100% {
+        opacity: 1;
+        transform: rotate(-2deg) scale(1);
+    }
+}
+
+.stamp-in {
+    animation: stamp-in 320ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+[data-flux-toast-dialog] > div {
+    background: var(--color-shell) !important;
+    border-color: var(--color-shell-deep) !important;
+}
+
+[data-flux-toast-dialog] .text-zinc-800,
+[data-flux-toast-dialog] .text-zinc-500,
+[data-flux-toast-dialog] .text-sm {
+    color: var(--color-bone) !important;
+}
+
+[data-flux-field]:not(ui-radio, ui-checkbox) {
+    @apply grid gap-2;
+}
+
+[data-flux-label] {
+    @apply !mb-0 !leading-tight;
+}
+
+input:focus[data-flux-control],
+textarea:focus[data-flux-control],
+select:focus[data-flux-control] {
+    @apply outline-hidden ring-2 ring-ochre ring-offset-2 ring-offset-paper;
+}
